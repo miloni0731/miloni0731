@@ -1,6 +1,6 @@
 <a href="https://miloni0731.github.io"><img src="assets/opening.svg" width="100%" alt="Miloni Panchal. Teaching machines to read genes, listen, see, talk and surprise me."></a>
 
-<h3 align="center">I build AI in Mumbai. Every project I publish draws its own pattern.</h3>
+<h3 align="center">Curious enough to start. Stubborn enough to finish.</h3>
 
 <!-- projects -->
 <p align="center">
