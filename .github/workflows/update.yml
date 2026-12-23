@@ -1,0 +1,30 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "30 2 * * *" # every morning, 8:00 in Mumbai
+  workflow_dispatch: # or press "Run workflow"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw a pattern for every project
+        run: python3 update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save if anything changed
+        run: |
+          git add README.md assets/projects
+          if git diff --cached --quiet; then
+            echo "Nothing new today."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add new projects"
+            git push
+          fi
